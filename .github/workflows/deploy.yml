@@ -14,6 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Deploy
-        if: ${{ secrets.NETLIFY_WEBHOOK_URL != '' }}
+        env:
+          NETLIFY_WEBHOOK_URL: ${{ secrets.NETLIFY_WEBHOOK_URL }}
         run: |
-          curl -X POST -d {} ${{ secrets.NETLIFY_WEBHOOK_URL }}
+          if [ -n "$NETLIFY_WEBHOOK_URL" ]; then
+            curl -X POST -d {} "$NETLIFY_WEBHOOK_URL"
+          else
+            echo "NETLIFY_WEBHOOK_URL is not configured. Skipping deployment."
+          fi
