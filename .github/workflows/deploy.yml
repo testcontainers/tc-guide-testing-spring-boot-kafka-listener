@@ -12,7 +12,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
+        if: ${{ secrets.NETLIFY_WEBHOOK_URL != '' }}
         run: |
           curl -X POST -d {} ${{ secrets.NETLIFY_WEBHOOK_URL }}
